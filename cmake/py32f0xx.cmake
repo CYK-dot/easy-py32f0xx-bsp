@@ -278,6 +278,7 @@ function(py32f0xx_add_flash image_target)
 
     set(_cmd
         "${PY32F0XX_PYOCD}"
+        flash
         --pack "${PY32F0XX_PACK}"
         --target "${PY32F0XX_CHIP}")
     if(NOT "${PY32F0XX_PROBE_UID}" STREQUAL "")
@@ -286,7 +287,7 @@ function(py32f0xx_add_flash image_target)
     if(NOT "${PY32F0XX_SWD_FREQUENCY}" STREQUAL "")
         list(APPEND _cmd --frequency "${PY32F0XX_SWD_FREQUENCY}")
     endif()
-    list(APPEND _cmd flash "${_hex}")
+    list(APPEND _cmd "${_hex}")
 
     add_custom_target(${_flash_target}
         COMMAND ${_cmd}
