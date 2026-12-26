@@ -70,7 +70,8 @@ include 路径放一份 `py32f002b_hal_conf.h` 覆盖默认文件。
 以 HAL 为例：
 
 ```cmake
-set(EASY_PY32F0XX_BSP_DIR "C:/03_Projects/easy_py32f002b/easy-py32f0xx-bsp")
+# Path to this BSP checkout (for example a sibling directory).
+set(EASY_PY32F0XX_BSP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/easy-py32f0xx-bsp")
 set(CMAKE_TOOLCHAIN_FILE
     "${EASY_PY32F0XX_BSP_DIR}/cmake/toolchain-arm-none-eabi.cmake")
 project(app C ASM)
@@ -85,7 +86,8 @@ py32f0xx_add_flash(app)        # 生成 app-flash，不会在普通构建时执�
 ```
 
 ```powershell
-$env:ARMGCC_TOOLCHAIN_ROOT = 'C:\01_Tools\arm-gnu-toolchain-15.2.rel1-mingw-w64-x86_64-arm-none-eabi\bin'
+# Directory containing arm-none-eabi-gcc(.exe); adapt to your installation.
+$env:ARMGCC_TOOLCHAIN_ROOT = 'C:\path\to\arm-gnu-toolchain\bin'
 cmake -S . -B build -G Ninja
 cmake --build build
 cmake --build build --target app-flash
@@ -94,7 +96,7 @@ cmake --build build --target app-flash
 ### `py32f0xx_add_flash`
 
 - 默认使用 `PY32F0XX_PACK` 指向本仓库内的
-  `pack/Puya.PY32F0xx_DFP.1.2.20.pack`（由本地官方 DFP 包提取，供 pyOCD 读取
+  `pack/Puya.PY32F0xx_DFP.1.2.20.pack`（由官方 DFP 包提取，供 pyOCD 读取
   Flash 算法与目标描述）。
 - `PY32F0XX_PYOCD` 默认 `pyocd`（可缓存变量指定可执行文件路径）。
 - `PY32F0XX_PROBE_UID` 可选指定 CMSIS-DAP 探针 UID。
@@ -121,7 +123,7 @@ easy-py32f0xx-bsp/
 
 ## 第三方源码来源
 
-- CMSIS Device 头文件与 Flash 算法/DFP：`docs/Puya.PY32F0xx_DFP.1.2.20`。
-- HAL/LL 驱动及 `py32_assert.h`：`C:\Users\cyk_d\Downloads\PY32F002B_Firmware_V1.2.1`
-  （官方 PY32F002B Firmware V1.2.1，BSD-3-Clause；版权头保留在各文件内）。
+- CMSIS Device 头文件与 Flash 算法/DFP：官方 `Puya.PY32F0xx_DFP` 1.2.20。
+- HAL/LL 驱动及 `py32_assert.h`：官方 `PY32F002B_Firmware_V1.2.1`
+  （BSD-3-Clause；版权头保留在各文件内）。
 - 默认 `py32f002b_hal_conf.h` 由官方模板生成，启用了全部 PY32F002B HAL 模块。
